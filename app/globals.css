@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Light mode — pink + #FF9A8B */
+:root {
+  --background: #FDE8E9;
+  --foreground: #2d2a26;
+  --accent: #c47682;
+  --accent-coral: #FF9A8B;
+  --d4a88a: #d4a88a;
+  --muted: #8b6b72;
+  --light-pink: #FDECEF;
+  --light-peach: #FCE4e8;
+  --pink-peach-mix: #FDE8E9;
+  --soft-pink: #F8DDE6;
+  --soft-peach: #FAD8e0;
+  --warm-peach: #F5d0d8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--light-pink) 0%, var(--pink-peach-mix) 30%, var(--light-peach) 60%, var(--soft-peach) 85%, var(--warm-peach) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.font-brand {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Pink tint overlay for perfume images (light mode) */
+.pink-perfume-image {
+  position: relative;
+}
+.pink-perfume-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(248, 221, 230, 0.35) 0%, rgba(255, 214, 201, 0.25) 50%, rgba(253, 236, 239, 0.2) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.pink-perfume-image img {
+  filter: saturate(1.05) contrast(0.98);
+}
